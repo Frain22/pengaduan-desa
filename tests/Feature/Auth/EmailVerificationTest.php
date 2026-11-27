@@ -15,6 +15,7 @@ class EmailVerificationTest extends TestCase
 
     public function test_email_verification_screen_can_be_rendered()
     {
+        /** @var User $user */
         $user = User::factory()->unverified()->create();
 
         $response = $this->actingAs($user)->get(route('verification.notice'));
@@ -33,6 +34,7 @@ class EmailVerificationTest extends TestCase
 
     public function test_email_can_be_verified()
     {
+        /** @var User $user */
         $user = User::factory()->unverified()->create();
         $team = $user->personalTeam();
 
@@ -89,6 +91,7 @@ class EmailVerificationTest extends TestCase
 
     public function test_verified_user_is_redirected_to_dashboard_from_verification_prompt(): void
     {
+        /** @var User $user */
         $user = User::factory()->create();
 
         Event::fake();
@@ -101,6 +104,7 @@ class EmailVerificationTest extends TestCase
 
     public function test_already_verified_user_visiting_verification_link_is_redirected_without_firing_event_again(): void
     {
+        /** @var User $user */
         $user = User::factory()->create();
         $team = $user->personalTeam();
 
