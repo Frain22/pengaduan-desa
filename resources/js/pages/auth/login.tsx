@@ -27,7 +27,7 @@ export default function Login({
 }: Props) {
     return (
         <>
-            <Head title="Log in" />
+            <Head title="Masuk" />
 
             {teamInvitation && (
                 <TeamInvitationAlert
