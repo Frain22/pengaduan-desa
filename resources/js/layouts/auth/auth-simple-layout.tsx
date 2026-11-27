@@ -1,4 +1,3 @@
-import { Link } from '@inertiajs/react';
 import { ArrowLeft, Megaphone, Sparkles } from 'lucide-react';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
@@ -20,13 +19,13 @@ export default function AuthSimpleLayout({
             />
             <div className="relative z-10 w-full max-w-md">
                 <div className="rounded-3xl border border-white/40 bg-white p-7 shadow-[0_24px_70px_rgba(15,23,42,0.22)] sm:p-9">
-                    <Link
-                        href={home()}
+                    <a
+                        href={home().url}
                         className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-teal-700"
                     >
                         <ArrowLeft className="size-4" />
                         Kembali ke beranda
-                    </Link>
+                    </a>
 
                     <div className="mb-8 text-center">
                         <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-linear-to-br from-teal-700 to-teal-500 text-white shadow-lg shadow-teal-900/20">

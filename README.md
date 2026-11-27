@@ -92,13 +92,6 @@ php artisan serve
 
 Buka http://127.0.0.1:8000
 
-## Akun Demo
-
-| Peran | Email | Password |
-|-------|-------|----------|
-| Admin | admin@desa.test | password |
-| Warga | warga@desa.test | password |
-
 ## Alur Database
 
 ```

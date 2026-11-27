@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\HomeController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Publik ----------
@@ -13,8 +14,8 @@ Route::get('/lacak', [HomeController::class, 'track'])->name('track');
 
 // ---------- Sudah login ----------
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return auth()->user()->isAdmin()
+    Route::get('/dashboard', function (Request $request) {
+        return $request->user()->isAdmin()
             ? redirect()->route('admin.dashboard')
             : redirect()->route('complaints.index');
     })->name('dashboard');
