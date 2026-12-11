@@ -42,11 +42,18 @@
         <div class="table-responsive">
             <table class="table table-app">
                 <thead>
-                    <tr><th>Tiket</th><th>Judul</th><th>Kategori</th><th>Pelapor</th><th>Tanggal</th><th>Status</th><th></th></tr>
+                    <tr><th>Foto</th><th>Tiket</th><th>Judul</th><th>Kategori</th><th>Pelapor</th><th>Tanggal</th><th>Status</th><th></th></tr>
                 </thead>
                 <tbody>
                 @forelse($complaints as $item)
                     <tr>
+                        <td>
+                            @if($item->photo_url)
+                                <img src="{{ $item->photo_url }}" alt="Foto pengaduan {{ $item->ticket }}" class="admin-complaint-thumbnail" loading="lazy" decoding="async">
+                            @else
+                                <span class="text-muted small">-</span>
+                            @endif
+                        </td>
                         <td><span class="ticket-code">{{ $item->ticket }}</span></td>
                         <td>{{ \Illuminate\Support\Str::limit($item->title, 38) }}</td>
                         <td><i class="bi {{ $item->category->icon }}"></i> {{ $item->category->name }}</td>
@@ -62,7 +69,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7"><div class="empty-state"><i class="bi bi-search"></i><p class="mt-2 mb-0">Tidak ada pengaduan yang cocok.</p></div></td></tr>
+                    <tr><td colspan="8"><div class="empty-state"><i class="bi bi-search"></i><p class="mt-2 mb-0">Tidak ada pengaduan yang cocok.</p></div></td></tr>
                 @endforelse
                 </tbody>
             </table>

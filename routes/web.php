@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Http\Request;
@@ -29,6 +30,7 @@ Route::middleware('auth')->group(function () {
     // Admin
     Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/riwayat', [HistoryController::class, 'index'])->name('history');
 
         Route::get('/pengaduan', [AdminComplaintController::class, 'index'])->name('complaints.index');
         Route::get('/pengaduan/{complaint}', [AdminComplaintController::class, 'show'])->name('complaints.show');

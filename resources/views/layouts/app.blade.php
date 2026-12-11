@@ -33,6 +33,7 @@
                     @if(auth()->user()->isAdmin())
                         <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
                         <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.complaints.*') ? 'active' : '' }}" href="{{ route('admin.complaints.index') }}">Kelola Pengaduan</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.history') ? 'active' : '' }}" href="{{ route('admin.history') }}">Riwayat</a></li>
                         <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">Kategori</a></li>
                     @else
                         <li class="nav-item"><a class="nav-link {{ request()->routeIs('complaints.index') || request()->routeIs('complaints.show') ? 'active' : '' }}" href="{{ route('complaints.index') }}">Pengaduan Saya</a></li>
